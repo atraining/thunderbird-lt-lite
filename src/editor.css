@@ -1,0 +1,3 @@
+::highlight(lt-spelling) { text-decoration: underline wavy #e0362c; text-decoration-skip-ink: none; background-color: rgba(224, 54, 44, 0.08); }
+::highlight(lt-grammar)  { text-decoration: underline wavy #2a6fdb; text-decoration-skip-ink: none; background-color: rgba(42, 111, 219, 0.08); }
+::highlight(lt-style)    { text-decoration: underline wavy #d39a00; text-decoration-skip-ink: none; background-color: rgba(211, 154, 0, 0.08); }

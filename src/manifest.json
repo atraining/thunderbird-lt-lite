@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "LT Lite – Rechtschreibprüfung",
+  "version": "1.3.0",
+  "description": "Inoffizielle, schlanke Grammatik- und Rechtschreibprüfung über die LanguageTool-API, mit Unterstreichungen direkt im Text. Nicht mit der LanguageTooler GmbH verbunden.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lt-lite@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "icons": { "32": "icon.svg", "64": "icon.svg" },
+  "permissions": [
+    "compose",
+    "menus",
+    "storage",
+    "https://api.languagetoolplus.com/*",
+    "https://api.languagetool.org/*"
+  ],
+  "background": {
+    "scripts": ["settings.js", "background.js"]
+  },
+  "compose_action": {
+    "default_title": "Rechtschreibung prüfen (Strg+Umschalt+L)",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "commands": {
+    "_execute_compose_action": {
+      "suggested_key": { "default": "Ctrl+Shift+L" },
+      "description": "Prüfung öffnen"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  }
+}

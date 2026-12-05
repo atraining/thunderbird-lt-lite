@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px/1.5 system-ui, sans-serif; max-width: 520px; padding: 10px 16px; }
+  label { display: block; margin: 10px 0 2px; font-weight: 600; }
+  label.cb { font-weight: normal; }
+  input[type=text], input[type=password], select { width: 100%; box-sizing: border-box; padding: 4px 6px; }
+  .hint { color: #888; font-size: 12px; }
+  .row { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+  #msg { color: #888; }
+</style>
+</head>
+<body>
+  <label for="username">LanguageTool-Benutzername (E-Mail)</label>
+  <input type="text" id="username" autocomplete="off">
+  <label for="apiKey">API-Key</label>
+  <input type="password" id="apiKey" autocomplete="off">
+  <div class="hint">Mit LanguageTool Premium/Pro: languagetool.org → Konto → <b>Access Tokens</b> → Token für „Supported Apps“ erzeugen.
+    Nicht die kostenpflichtige Developer-API verwenden. Leer lassen = kostenlose öffentliche API (stark eingeschränkt).</div>
+
+  <label for="language">Sprache</label>
+  <select id="language">
+    <option value="auto">Automatisch erkennen</option>
+    <option value="de-DE">Deutsch (Deutschland)</option>
+    <option value="de-AT">Deutsch (Österreich)</option>
+    <option value="de-CH">Deutsch (Schweiz)</option>
+    <option value="en-US">Englisch (US)</option>
+    <option value="en-GB">Englisch (UK)</option>
+    <option value="fr">Französisch</option>
+    <option value="es">Spanisch</option>
+    <option value="it">Italienisch</option>
+    <option value="nl">Niederländisch</option>
+  </select>
+  <label for="variants">Bevorzugte Varianten bei automatischer Erkennung</label>
+  <input type="text" id="variants">
+  <label for="motherTongue">Muttersprache</label>
+  <input type="text" id="motherTongue">
+
+  <label class="cb"><input type="checkbox" id="inline"> Beim Schreiben prüfen und Fehler im Text unterstreichen</label>
+  <label class="cb"><input type="checkbox" id="picky"> Strenger Modus (mehr Stilhinweise)</label>
+  <label class="cb"><input type="checkbox" id="skipQuotes"> Zitierten Text (Antworten/Weiterleitungen) nicht prüfen</label>
+  <label class="cb"><input type="checkbox" id="skipSignature"> Signatur nicht prüfen</label>
+
+  <div class="row">
+    <button id="save">Speichern</button>
+    <button id="test">Verbindung testen</button>
+    <span id="msg"></span>
+  </div>
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
