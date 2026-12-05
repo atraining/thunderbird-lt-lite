@@ -33,6 +33,29 @@ function ltKind(m) {
   return "grammar";
 }
 
+// Premium's AI rules sometimes let a match run past the sentence into the following line breaks
+// ("beispiel.\n\n"). Line breaks have no text node in the mail, so such a match could not be
+// located and was dropped. Trim leading/trailing whitespace off the match (and the same
+// whitespace off its replacements) unless the match is whitespace only.
+function ltTrimMatch(text, m) {
+  const s = text.substr(m.offset, m.length);
+  const core = s.trim();
+  if (!core || core === s) return m;
+  const lead = s.slice(0, s.indexOf(core));
+  const tail = s.slice(lead.length + core.length);
+  const strip = (v) => {
+    if (lead && v.startsWith(lead)) v = v.slice(lead.length);
+    if (tail && v.endsWith(tail)) v = v.slice(0, v.length - tail.length);
+    return v;
+  };
+  return {
+    ...m,
+    offset: m.offset + lead.length,
+    length: core.length,
+    replacements: (m.replacements || []).map((r) => ({ ...r, value: strip(r.value) })),
+  };
+}
+
 function ltHasPremium(s) {
   return Boolean(s.username && s.apiKey);
 }

@@ -172,7 +172,8 @@
     if (cur.text !== text) { schedule(600); return; } // user typed meanwhile
     lastText = text;
     const next = [];
-    for (const m of data.matches || []) {
+    for (const raw of data.matches || []) {
+      const m = ltTrimMatch(text, raw); // from settings.js
       const expected = text.substr(m.offset, m.length);
       if (ignored.has(ignoreKey(m.rule && m.rule.id, expected))) continue;
       const range = rangeFor(cur.segs, m.offset, m.length);

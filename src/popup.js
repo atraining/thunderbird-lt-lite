@@ -122,7 +122,10 @@ async function run() {
       return;
     }
     const data = await ltCheck(text, settings);
-    matches = (data.matches || []).map((m) => ({ ...m, _expected: text.substr(m.offset, m.length) }));
+    matches = (data.matches || []).map((raw) => {
+      const m = ltTrimMatch(text, raw);
+      return { ...m, _expected: text.substr(m.offset, m.length) };
+    });
     render();
     const lang = data.language && data.language.name;
     if (lang) $("status").textContent += ` · ${lang}${ltHasPremium(settings) ? " · Premium" : ""}`;
