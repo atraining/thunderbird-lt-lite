@@ -4,6 +4,8 @@
 
 🇩🇪 [Deutsche Kurzfassung unten](#deutsch)
 
+![Inline underlines in the Thunderbird compose window: red = spelling, blue = grammar, yellow = style](docs/inline-underlines.png)
+
 ## Why this exists
 
 The official add-on ["Grammar and Spell Checker – LanguageTool"](https://addons.thunderbird.net/thunderbird/addon/grammar-and-spell-checker/) has not been updated since July 2024 (version 8.11.2). With recent Thunderbird releases (seen on Thunderbird 161) it leaks memory massively: after a few hours in the background Thunderbird used **over 40 GB of RAM**, kept one CPU core at 100 % and the UI froze. Removing the add-on fixes it immediately.
@@ -31,6 +33,8 @@ LT Lite is meant to be used with a **LanguageTool Premium/Pro** account. Most gr
 3. In the add-on settings, enter your LanguageTool user name (e-mail) and that token as API key, then click "Test connection".
 
 ⚠️ **Do not use the "Developer API"** – that is a separate product that costs extra. The access token for Supported Apps is included in Premium/Pro.
+
+![Add-on settings with user name and access token](docs/settings.png)
 
 Without a key the add-on falls back to the free public API, which is heavily limited (fewer rules, request limits).
 
